@@ -1,112 +1,265 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laundry Wallah / Laundry Mart</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laundry Wallah</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
 
-    <!-- Navbar -->
-    <nav class="navbar">
-        <div class="nav-logo">Logo</div>
-        <ul class="nav-links">
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Services</a></li>
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Contact Us</a></li>
+  <!-- ── NAVBAR ─────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="nav-logo">🧺 LaundryWallah</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services-booking">Services</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+    <div class="nav-user"><i class="fa fa-user"></i> Username</div>
+    <div class="hamburger" onclick="toggleMenu()"><i class="fa fa-bars"></i></div>
+  </nav>
+
+  <!-- ── HERO ───────────────────────────────────────── -->
+  <section class="hero" id="home">
+    <div class="hero-left">
+      <h1>Revitalize Your<br>Clothes with Expert<br><span class="blue">Laundry Services!</span></h1>
+      <p>From premium dry cleaning to swift wash and fold, we deliver care and convenience. Schedule a pickup and rediscover the freshness of your clothes today!</p>
+      <a href="#services-booking" class="btn-primary">Book a Service Today</a>
+    </div>
+    <div class="hero-right">
+      <img src="https://cdn-icons-png.flaticon.com/512/4213/4213958.png" alt="Laundry" class="hero-img">
+    </div>
+  </section>
+
+  <!-- ── ACHIEVEMENTS ───────────────────────────────── -->
+  <section class="achievements" id="about">
+    <div class="achievement-card">
+      <h2>15+</h2>
+      <p>Laundry Services</p>
+    </div>
+    <div class="achievement-card">
+      <h2>240+</h2>
+      <p>Happy Customers</p>
+    </div>
+    <div class="achievement-card">
+      <h2>2+</h2>
+      <p>Years of Experience</p>
+    </div>
+  </section>
+
+  <!-- ── BOOKING SERVICES ───────────────────────────── -->
+  <section class="booking-section" id="services-booking">
+    <h2 class="section-title">Our Services</h2>
+
+    <div class="booking-wrapper">
+
+      <!-- LEFT: Service Cards -->
+      <div class="services-left">
+        <div class="service-card" id="svc-wash">
+          <div class="svc-info">
+            <span class="svc-icon">👕</span>
+            <div>
+              <h3>Washing & Drying</h3>
+              <p class="svc-price">₹ 10 / item</p>
+            </div>
+          </div>
+          <div class="svc-btns">
+            <button class="btn-add" onclick="addItem('Washing & Drying', 10)">+ Add Item</button>
+            <button class="btn-remove" onclick="removeItem('Washing & Drying', 10)">− Remove</button>
+          </div>
+        </div>
+
+        <div class="service-card" id="svc-iron">
+          <div class="svc-info">
+            <span class="svc-icon">🧲</span>
+            <div>
+              <h3>Ironing & Folding</h3>
+              <p class="svc-price">₹ 5 / item</p>
+            </div>
+          </div>
+          <div class="svc-btns">
+            <button class="btn-add" onclick="addItem('Ironing & Folding', 5)">+ Add Item</button>
+            <button class="btn-remove" onclick="removeItem('Ironing & Folding', 5)">− Remove</button>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="svc-info">
+            <span class="svc-icon">👔</span>
+            <div>
+              <h3>Dry Cleaning</h3>
+              <p class="svc-price">₹ 50 / item</p>
+            </div>
+          </div>
+          <div class="svc-btns">
+            <button class="btn-add" onclick="addItem('Dry Cleaning', 50)">+ Add Item</button>
+            <button class="btn-remove" onclick="removeItem('Dry Cleaning', 50)">− Remove</button>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="svc-info">
+            <span class="svc-icon">🫧</span>
+            <div>
+              <h3>Stain Removal</h3>
+              <p class="svc-price">₹ 30 / item</p>
+            </div>
+          </div>
+          <div class="svc-btns">
+            <button class="btn-add" onclick="addItem('Stain Removal', 30)">+ Add Item</button>
+            <button class="btn-remove" onclick="removeItem('Stain Removal', 30)">− Remove</button>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="svc-info">
+            <span class="svc-icon">⚡</span>
+            <div>
+              <h3>Express Service</h3>
+              <p class="svc-price">₹ 80 / item</p>
+            </div>
+          </div>
+          <div class="svc-btns">
+            <button class="btn-add" onclick="addItem('Express Service', 80)">+ Add Item</button>
+            <button class="btn-remove" onclick="removeItem('Express Service', 80)">− Remove</button>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="svc-info">
+            <span class="svc-icon">🥼</span>
+            <div>
+              <h3>Special Garment Care</h3>
+              <p class="svc-price">₹ 100 / item</p>
+            </div>
+          </div>
+          <div class="svc-btns">
+            <button class="btn-add" onclick="addItem('Special Garment Care', 100)">+ Add Item</button>
+            <button class="btn-remove" onclick="removeItem('Special Garment Care', 100)">− Remove</button>
+          </div>
+        </div>
+
+        <p class="cart-hint">👆 Add items to the cart using the buttons above</p>
+      </div>
+
+      <!-- RIGHT: Cart + Booking Form -->
+      <div class="booking-right">
+
+        <!-- Cart -->
+        <div class="cart-box">
+          <h3>🛒 Your Cart</h3>
+          <ul id="cart-list">
+            <li class="empty-cart">No items added yet.</li>
+          </ul>
+          <div class="cart-total">
+            Total: <span id="total-amount">₹ 0</span>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="book-form">
+          <h3>Book Now</h3>
+          <input type="text" id="fname" placeholder="Full Name" required>
+          <input type="email" id="femail" placeholder="Email Address" required>
+          <input type="tel" id="fphone" placeholder="Phone Number" required>
+          <button class="btn-primary full-width" onclick="bookNow()">Book Now</button>
+          <p id="confirm-msg" class="confirm-msg"></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── QUALITY SECTION ────────────────────────────── -->
+  <section class="quality-section">
+    <h2 class="section-title">Why Choose Us?</h2>
+    <div class="quality-grid">
+      <div class="quality-card">
+        <i class="fa fa-star quality-icon"></i>
+        <h3>Premium Services</h3>
+        <p>We use the latest equipment and eco-friendly detergents to give your clothes the best possible treatment.</p>
+      </div>
+      <div class="quality-card">
+        <i class="fa fa-headset quality-icon"></i>
+        <h3>Quick Support</h3>
+        <p>Our customer support team is available 24/7 to assist you with any queries or concerns you may have.</p>
+      </div>
+      <div class="quality-card">
+        <i class="fa fa-truck quality-icon"></i>
+        <h3>Timely Delivery</h3>
+        <p>We value your time. All orders are picked up and delivered on schedule, every single time.</p>
+      </div>
+      <div class="quality-card">
+        <i class="fa fa-tag quality-icon"></i>
+        <h3>Affordable Prices</h3>
+        <p>High-quality laundry care doesn't have to break the bank. Our prices are competitive and transparent.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── NEWSLETTER ──────────────────────────────────── -->
+  <section class="newsletter-section">
+    <div class="newsletter-inner">
+      <h2>Stay in the Loop 📬</h2>
+      <p>Subscribe to our newsletter for the latest offers, updates, and laundry tips delivered to your inbox.</p>
+      <div class="newsletter-form">
+        <input type="text" id="nl-name" placeholder="Full Name">
+        <input type="email" id="nl-email" placeholder="Email Address">
+        <button class="btn-primary" onclick="subscribe()">Subscribe</button>
+      </div>
+      <p id="nl-msg" class="confirm-msg"></p>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────── -->
+  <footer class="footer" id="contact">
+    <div class="footer-grid">
+
+      <div class="footer-col">
+        <h3 class="footer-logo">🧺 LaundryWallah</h3>
+        <p>Your trusted partner for professional laundry care. Clean clothes, happy life.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>About Us</h4>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Mission & Vision</a></li>
+          <li><a href="#">Our Team</a></li>
         </ul>
-        <div class="nav-username">Username</div>
-    </nav>
+      </div>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <!-- Left Div -->
-        <div class="hero-left">
-            <h1 class="hero-heading">
-                Revitalize Your<br>
-                Clothes with Expert<br>
-                <span class="hero-highlight">Laundry Services!</span>
-            </h1>
-            <p class="hero-description">
-                From premium dry cleaning to swift wash and fold, we
-                deliver care and convenience. Schedule a pickup and
-                rediscover the freshness of your clothes today!
-            </p>
-            <a href="#" class="hero-btn">Book a service today!</a>
-        </div>
-
-        <!-- Right Div -->
-        <div class="hero-right">
-            <img
-                src="https://imgs.search.brave.com/f3Vvb59ZqV8BtSa1g034hm-Y0ZcgodIhkRQWswnrnSo/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTEz/MjM5NDgxNC9waG90/by9sYXRpbi1hbWVy/aWNhbi1tZW4td29y/a2luZy10b2dldGhl/ci1sb2FkaW5nLWEt/d2FzaGluZy1tYWNo/aW5lLWF0LWEtbGF1/bmRyeS1zZXJ2aWNl/LmpwZz9zPTYxMng2/MTImdz0wJms9MjAm/Yz05ejFBM1RKZHlQ/eTd1dEFjYTBPRFk2/VDdvQmlJU3pUMkJj/ekRTbXFrcFJrPQ"
-                alt="Laundry Service"
-                class="hero-image"
-            >
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section class="section" id="services">
-        <h2>Our Services</h2>
-        <ul class="services-list">
-            <li>Washing and Drying</li>
-            <li>Ironing and Folding</li>
-            <li>Dry Cleaning</li>
-            <li>Stain Removal</li>
-            <li>Express Services</li>
-            <li>Special Garment Care</li>
+      <div class="footer-col">
+        <h4>Important Links</h4>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Privacy Policy</a></li>
         </ul>
-    </section>
+      </div>
 
-    <!-- Price List Section -->
-    <section class="section" id="about">
-        <h2>Price List</h2>
-        <table class="price-table">
-            <thead>
-                <tr>
-                    <th>Service</th>
-                    <th>Price</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Washing and Drying</td>
-                    <td>Rs 10.00</td>
-                </tr>
-                <tr>
-                    <td>Ironing and Folding</td>
-                    <td>Rs 5.00</td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
-
-    <!-- Book Now Section -->
-    <section class="section" id="contact">
-        <h2>Book Now</h2>
-        <div class="booking-form">
-            <div class="form-group">
-                <label>Name:</label>
-                <input type="text" placeholder="Your name" required>
-            </div>
-            <div class="form-group">
-                <label>Email:</label>
-                <input type="email" placeholder="Your email" required>
-            </div>
-            <div class="form-group">
-                <label>Phone:</label>
-                <input type="tel" placeholder="Your phone number" required>
-            </div>
-            <button type="submit" class="submit-btn">Submit</button>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <p><i class="fa fa-envelope"></i> info@laundrywallah.com</p>
+        <p><i class="fa fa-phone"></i> +91 98765 43210</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
         </div>
-    </section>
+      </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <p>Contact us at: <a href="mailto:info@laundrymart.com">info@laundrymart.com</a></p>
-    </footer>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 LaundryWallah. All rights reserved.</p>
+    </div>
+  </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
