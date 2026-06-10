@@ -1,0 +1,281 @@
+/* ── Reset & Base ─────────────────────────────────────── */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #222;
+    background: #fff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ── Navbar ───────────────────────────────────────────── */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4vw;
+    height: 64px;
+    background: #fff;
+    border-bottom: 1px solid #f0f0f0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-logo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: 0.5px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    font-size: 0.95rem;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: #1a9be8;
+}
+
+.nav-username {
+    background: #e8f4fd;
+    color: #1a9be8;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 8px 20px;
+    border-radius: 8px;
+}
+
+/* ── Hero Section ─────────────────────────────────────── */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8vw;
+    height: calc(100vh - 64px);
+    gap: 2rem;
+    background: #fff;
+    overflow: hidden;
+}
+
+.hero-left {
+    flex: 1;
+    max-width: 50%;
+}
+
+.hero-heading {
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: #111;
+    margin-bottom: 1rem;
+}
+
+.hero-highlight {
+    color: #1a9be8;
+    font-weight: 700;
+}
+
+.hero-description {
+    font-size: clamp(0.85rem, 1.2vw, 1rem);
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    max-width: 440px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: #1a9be8;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 14px 32px;
+    border-radius: 50px;
+    transition: background 0.2s, transform 0.15s;
+    cursor: pointer;
+}
+
+.hero-btn:hover {
+    background: #0f7ec0;
+    transform: translateY(-2px);
+}
+
+.hero-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 50%;
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 16px;
+}
+
+/* ── General Sections ─────────────────────────────────── */
+.section {
+    padding: 60px 8vw;
+    border-top: 1px solid #f0f0f0;
+}
+
+.section h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #111;
+}
+
+/* ── Services List ────────────────────────────────────── */
+.services-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.services-list li {
+    background: #f0f8ff;
+    color: #1a9be8;
+    font-weight: 500;
+    padding: 14px 20px;
+    border-radius: 10px;
+    border: 1px solid #c8e8f8;
+    font-size: 0.95rem;
+}
+
+/* ── Price Table ──────────────────────────────────────── */
+.price-table {
+    width: 100%;
+    max-width: 500px;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.price-table th,
+.price-table td {
+    text-align: left;
+    padding: 12px 16px;
+    border: 1px solid #e0e0e0;
+}
+
+.price-table thead th {
+    background: #1a9be8;
+    color: #fff;
+    font-weight: 600;
+}
+
+.price-table tbody tr:nth-child(even) {
+    background: #f7fbff;
+}
+
+/* ── Booking Form ─────────────────────────────────────── */
+.booking-form {
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #444;
+}
+
+.form-group input {
+    padding: 10px 14px;
+    border: 1px solid #d0d0d0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #1a9be8;
+}
+
+.submit-btn {
+    align-self: flex-start;
+    background: #1a9be8;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 12px 32px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.submit-btn:hover {
+    background: #0f7ec0;
+    transform: translateY(-2px);
+}
+
+/* ── Footer ───────────────────────────────────────────── */
+.footer {
+    background: #f7f7f7;
+    text-align: center;
+    padding: 24px 8vw;
+    font-size: 0.9rem;
+    color: #666;
+    border-top: 1px solid #e8e8e8;
+}
+
+.footer a {
+    color: #1a9be8;
+    font-weight: 500;
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        height: auto;
+        padding: 40px 6vw;
+        gap: 2rem;
+    }
+
+    .hero-left,
+    .hero-right {
+        max-width: 100%;
+    }
+
+    .hero-image {
+        max-width: 320px;
+    }
+
+    .nav-links {
+        gap: 1.2rem;
+    }
+}
